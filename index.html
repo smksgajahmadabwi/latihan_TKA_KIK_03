@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LATIHAN SOAL TKA KREATIVITAS, INOVASI, DAN KEWIRAUSAHAAN - HOTS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 95%;
+            max-width: 1200px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #f9f9f9;
+            border-left: 1px solid #eee;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .timer-box, .current-time-box {
+            background-color: #e0f7fa;
+            border: 1px solid #b2ebf2;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #00796b;
+        }
+        .timer-box strong, .current-time-box strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 1.2em;
+            color: #004d40;
+        }
+
+        .question-navigation {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .question-navigation h3 {
+            margin-top: 0;
+            color: #555;
+            font-size: 1.2em;
+        }
+
+        .question-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .question-list button {
+            width: 40px;
+            height: 40px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #333;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .question-list button:hover {
+            background-color: #ddd;
+            border-color: #bbb;
+        }
+
+        .question-list button.active {
+            background-color: #007bff;
+            color: #fff;
+            border-color: #007bff;
+        }
+
+        .question-list button.answered {
+            background-color: #28a745;
+            color: #fff;
+            border-color: #28a745;
+        }
+        
+        .question-list button.answered.active {
+            background-color: #007bff; /* Active answered question retains blue */
+            border-color: #007bff;
+        }
+
+        .question-area {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+
+        .question-area h2 {
+            color: #333;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        
+        .question-text p {
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .navigation-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navigation-buttons button, .finish-button button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .navigation-buttons button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .prev-button {
+            background-color: #6c757d;
+            color: #fff;
+        }
+        .prev-button:hover:enabled {
+            background-color: #5a6268;
+        }
+
+        .next-button {
+            background-color: #007bff;
+            color: #fff;
+        }
+        .next-button:hover:enabled {
+            background-color: #0056b3;
+        }
+
+        .finish-button {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .finish-button button {
+            background-color: #dc3545;
+            color: #fff;
+            padding: 12px 25px;
+            font-size: 1.1em;
+        }
+        .finish-button button:hover {
+            background-color: #c82333;
+        }
+
+        .score-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .modal-content .score-value {
+            font-size: 2.5em;
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-content button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s;
+        }
+
+        .modal-content button:hover {
+            background-color: #0056b3;
+        }
+
+        .question-text img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        /* Review mode specific styles */
+        .review-mode-info {
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .review-solution-button {
+            background-color: #17a2b8;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        .review-solution-button:hover {
+            background-color: #138496;
+        }
+        .solution-text {
+            margin-top: 10px;
+            padding: 15px;
+            background-color: #e2f0fb;
+            border: 1px solid #bce8f1;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+        }
+        .solution-text p {
+            margin-bottom: 5px;
+        }
+        .correct-answer-label {
+            font-weight: bold;
+            color: #28a745; /* Green for correct answer */
+        }
+        .user-answer-label {
+            font-weight: bold;
+            color: #007bff; /* Blue for user's answer */
+        }
+        .wrong-answer-label {
+            font-weight: bold;
+            color: #dc3545; /* Red if user's answer is wrong */
+        }
+        .options.review label input[type="radio"] {
+            pointer-events: none; /* Disable radio button interaction in review */
+        }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                width: 100%;
+                margin: 0;
+                border-radius: 0;
+            }
+            .sidebar {
+                width: 100%;
+                border-left: none;
+                border-bottom: 1px solid #eee;
+                order: 2;
+            }
+            .main-content {
+                order: 1;
+            }
+            .question-list {
+                grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+                gap: 5px;
+            }
+            .question-list button {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8em;
+            }
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .finish-button button {
+                width: 100%;
+            }
+        }
+    </style>
+    <!-- Load MathJax for LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1>LATIHAN SOAL TKA KREATIVITAS, INOVASI, DAN KEWIRAUSAHAAN - 03 (HOTS)</h1>
+                <div id="current-time" class="current-time-box"><strong></strong></div>
+            </div>
+            
+            <div id="question-area" class="question-area">
+                <!-- Question will be loaded here by JavaScript -->
+            </div>
+
+            <div id="exam-navigation" class="navigation-buttons">
+                <button id="prev-button" class="prev-button" disabled>Previous</button>
+                <button id="next-button" class="next-button">Next</button>
+            </div>
+            <div id="exam-finish" class="finish-button">
+                <button id="finish-exam-button">Selesai Ujian</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="timer-box">
+                Waktu Tersisa: <strong id="countdown-timer">00:00:00</strong>
+            </div>
+            <div class="question-navigation">
+                <h3>Nomor Soal</h3>
+                <div id="question-list" class="question-list">
+                    <!-- Question navigation buttons will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div id="scoreModal" class="score-modal">
+        <div class="modal-content">
+            <h2>Ujian Selesai!</h2>
+            <p>Anda telah menyelesaikan ujian.</p>
+            <p>Skor Anda:</p>
+            <div id="finalScore" class="score-value"></div>
+            <p id="feedbackMessage"></p>
+            <button id="closeModal">Lihat Hasil dan Solusi</button>
+        </div>
+    </div>
+
+    <script>
+        // Array of questions, options, correct answers, and solutions for KIK - HOTS
+        const questions = [
+            {
+                id: 1,
+                text: "Sebuah startup mengembangkan aplikasi pembelajaran interaktif. Untuk memastikan aplikasi tersebut memenuhi kebutuhan pengguna dan memberikan pengalaman yang intuitif, tim desain melakukan serangkaian pengujian dengan prototipe. Hasil pengujian menunjukkan bahwa navigasi aplikasi membingungkan beberapa pengguna awal. Bagaimana tim sebaiknya menindaklanjuti temuan ini untuk optimalisasi desain produk?",
+                options: [
+                    "Meluncurkan aplikasi segera dengan fitur tambahan untuk menarik lebih banyak pengguna.",
+                    "Mengabaikan umpan balik karena hanya dari sebagian kecil pengguna awal.",
+                    "Menganalisis pola kesulitan pengguna, merancang ulang antarmuka yang membingungkan, dan menguji ulang.",
+                    "Fokus pada promosi besar-besaran untuk menutupi kekurangan navigasi.",
+                    "Menambah fitur-fitur baru tanpa mengubah navigasi, berharap pengguna akan terbiasa."
+                ],
+                answer: "Menganalisis pola kesulitan pengguna, merancang ulang antarmuka yang membingungkan, dan menguji ulang.",
+                solution: "Dalam pengembangan produk, umpan balik dari pengujian prototipe sangat berharga. Pendekatan HOTS di sini adalah menganalisis akar masalah ('pola kesulitan'), bukan hanya menambal. Merancang ulang antarmuka yang spesifik dan menguji ulang adalah proses iteratif yang esensial untuk memastikan produk akhir benar-benar memenuhi kebutuhan pengguna (fungsi ergonomis dan kegunaan) dan efisien, sesuai prinsip pengembangan produk."
+            },
+            {
+                id: 2,
+                text: "Sebuah perusahaan kopi lokal ingin meningkatkan daya saingnya di pasar yang jenuh. Mereka memutuskan untuk mendesain ulang kemasan produk mereka. Kemasan baru ini menggunakan bahan ramah lingkungan, memiliki desain minimalis yang elegan, dan dilengkapi QR code yang langsung terhubung ke cerita petani kopi dan tips penyeduhan. Bagaimana inovasi kemasan ini dapat memberikan keunggulan kompetitif jangka panjang?",
+                options: [
+                    "Hanya menarik perhatian konsumen yang peduli lingkungan sesaat.",
+                    "Menurunkan biaya produksi secara signifikan sehingga dapat bersaing harga.",
+                    "Membangun koneksi emosional dengan konsumen, meningkatkan transparansi, dan diferensiasi merek yang kuat.",
+                    "Membuat produk sulit ditiru pesaing karena kompleksitas desain.",
+                    "Mempercepat proses distribusi karena kemasan lebih ringan."
+                ],
+                answer: "Membangun koneksi emosional dengan konsumen, meningkatkan transparansi, dan diferensiasi merek yang kuat.",
+                solution: "Inovasi kemasan ini melampaui estetika dasar. Penggunaan bahan ramah lingkungan dan QR code untuk cerita petani serta tips penyeduhan menunjukkan transparansi dan upaya membangun nilai-nilai yang resonan dengan konsumen modern. Ini menciptakan koneksi emosional dan diferensiasi merek yang sulit ditiru hanya dengan menurunkan harga, membentuk loyalitas jangka panjang dan citra merek yang kuat, sesuai dengan fungsi branding dan informasi pada kemasan."
+            },
+            {
+                id: 3,
+                text: "Seorang pengusaha kerajinan tangan menghadapi masalah peningkatan pesanan yang drastis. Saat ini, produksinya masih bersifat terputus-putus (batch production). Untuk memenuhi permintaan yang terus meningkat tanpa mengorbankan kualitas dan efisiensi, strategi perencanaan produksi apa yang paling tepat untuk dievaluasi dan diimplementasikan?",
+                options: [
+                    "Mempertahankan produksi batch dan menolak pesanan yang melebihi kapasitas saat ini.",
+                    "Mengalihkan seluruh proses ke produksi massal tanpa penyesuaian infrastruktur.",
+                    "Menganalisis titik kritis dalam alur produksi, mempertimbangkan otomatisasi selektif, dan melatih ulang karyawan untuk efisiensi.",
+                    "Meningkatkan jam kerja lembur secara drastis untuk semua karyawan.",
+                    "Mencari vendor eksternal untuk semua tahapan produksi agar kapasitas meningkat."
+                ],
+                answer: "Menganalisis titik kritis dalam alur produksi, mempertimbangkan otomatisasi selektif, dan melatih ulang karyawan untuk efisiensi.",
+                solution: "Ini adalah masalah 'Perencanaan Produksi' (Routing & Scheduling) dan 'Proses Produksi' (Jenis-Jenis Proses Produksi). Peningkatan pesanan memerlukan adaptasi. Pendekatan HOTS adalah evaluasi strategis, bukan perubahan drastis tanpa analisis. Menganalisis titik kritis membantu mengidentifikasi 'bottleneck'. Otomatisasi selektif dapat meningkatkan efisiensi tanpa harus sepenuhnya beralih ke produksi massal. Pelatihan karyawan meningkatkan produktivitas dan kualitas, yang semuanya merupakan langkah strategis untuk 'penggunaan sumber daya efisien' dan 'meminimalkan pemborosan'."
+            },
+            {
+                id: 4,
+                text: "Sebuah pabrik makanan ringan mengalami tingkat pengembalian produk (retur) yang tinggi karena kualitas produk yang tidak konsisten (rasa dan tekstur bervariasi). Manajer produksi berpendapat bahwa masalah ini hanya terjadi di tahap akhir produksi. Namun, tim pengendalian mutu menemukan data bahwa variasi bahan baku dari pemasok yang berbeda juga signifikan. Tindakan pengendalian mutu yang paling strategis untuk mengatasi masalah ini secara komprehensif adalah?",
+                options: [
+                    "Hanya meningkatkan inspeksi produk akhir lebih ketat.",
+                    "Mengganti semua pemasok bahan baku secara acak untuk mencari yang lebih baik.",
+                    "Menerapkan standar kualitas yang ketat pada pemilihan bahan baku, melatih ulang pekerja di setiap tahap, dan rutin menguji produk di tengah proses.",
+                    "Menurunkan harga jual produk untuk mengkompensasi kualitas yang tidak konsisten.",
+                    "Melakukan promosi besar-besaran untuk mengalihkan perhatian konsumen dari masalah kualitas."
+                ],
+                answer: "Menerapkan standar kualitas yang ketat pada pemilihan bahan baku, melatih ulang pekerja di setiap tahap, dan rutin menguji produk di tengah proses.",
+                solution: "Ini adalah masalah 'Pengendalian Mutu Produk' (Quality Assurance). Permasalahan kualitas seringkali berakar di beberapa titik. Pendekatan HOTS adalah holistik dan preventif. Memulai dari 'pemilihan bahan baku' adalah krusial karena bahan baku yang bervariasi akan memengaruhi kualitas akhir. 'Melatih ulang pekerja' mengatasi potensi kesalahan operasional. 'Rutin menguji produk di tengah proses' adalah bagian dari pengawasan proses produksi untuk deteksi dini masalah, sejalan dengan prinsip 'pencegahan lebih baik daripada perbaikan' dan 'perbaikan berkelanjutan'."
+            },
+            {
+                id: 5,
+                text: "Sebuah perusahaan fashion lokal telah dikenal dengan desain unik dan kualitas baik, namun penjualannya stagnan. Analisis pasar menunjukkan bahwa merek mereka kurang dikenal di luar komunitas fashion tertentu. Strategi pemasaran apa yang paling efektif untuk mengatasi tantangan ini dan memperluas pangsa pasar?",
+                options: [
+                    "Hanya mempertahankan strategi Word of Mouth yang sudah ada.",
+                    "Fokus pada penurunan harga produk secara drastis untuk menarik konsumen baru.",
+                    "Meluncurkan kampanye Digital Marketing kolaboratif dengan influencer, mengadakan pop-up store di kota lain, dan mengoptimalkan SEO website.",
+                    "Mengubah semua desain produk menjadi lebih konvensional agar lebih diterima pasar umum.",
+                    "Mengurangi anggaran promosi karena menganggap produk sudah berkualitas."
+                ],
+                answer: "Meluncurkan kampanye Digital Marketing kolaboratif dengan influencer, mengadakan pop-up store di kota lain, dan mengoptimalkan SEO website.",
+                solution: "Ini adalah masalah 'Pemasaran Produk' (Strategi Pemasaran & Media Pemasaran). Penjualan stagnan meskipun produk berkualitas menunjukkan masalah visibilitas dan jangkauan. Pendekatan HOTS menggabungkan berbagai media dan taktik untuk 'mengenalkan produk kepada pasar yang lebih luas' dan 'menguasai pangsa pasar'. Digital Marketing dengan influencer menargetkan audiens yang lebih luas dan relevan. Pop-up store di kota lain adalah ekspansi fisik selektif. SEO website meningkatkan visibilitas online secara organik. Ini adalah strategi yang komprehensif dan inovatif."
+            },
+            {
+                id: 6,
+                text: "Seorang produsen makanan organik skala kecil ingin mendistribusikan produknya ke seluruh Indonesia. Produknya memiliki masa simpan terbatas dan menargetkan konsumen yang peduli kesehatan di kota-kota besar. Strategi distribusi apa yang paling efisien dan efektif untuk diimplementasikan?",
+                options: [
+                    "Hanya menggunakan distribusi langsung melalui toko fisik milik sendiri di satu kota.",
+                    "Menggunakan distribusi intensif ke semua supermarket kecil dan besar di seluruh Indonesia.",
+                    "Memilih distribusi selektif melalui toko kesehatan khusus dan platform e-commerce berpendingin di kota-kota target.",
+                    "Menjual produk secara eksklusif hanya kepada satu distributor besar tanpa kontrol lebih lanjut.",
+                    "Membangun gudang pendingin sendiri di setiap provinsi untuk distribusi langsung."
+                ],
+                answer: "Memilih distribusi selektif melalui toko kesehatan khusus dan platform e-commerce berpendingin di kota-kota target.",
+                solution: "Ini adalah masalah 'Distribusi Produk' (Jenis & Strategi Distribusi). Produk dengan masa simpan terbatas dan target pasar spesifik membutuhkan strategi yang cermat. Pendekatan HOTS adalah selektif dan disesuaikan dengan karakteristik produk dan pasar. 'Distribusi selektif' memungkinkan fokus pada saluran yang tepat (toko kesehatan) dan menjangkau konsumen target. Penggunaan 'platform e-commerce berpendingin' mengatasi masalah masa simpan dan jangkauan geografis tanpa investasi infrastruktur besar seperti membangun gudang sendiri di setiap provinsi. Ini memastikan 'penyampaian produk secara tepat waktu' dan 'menjaga ketersediaan produk' pada segmen yang relevan."
+            },
+            {
+                id: 7,
+                text: "Seorang mahasiswa memiliki ide aplikasi inovatif untuk membantu petani mengelola panen lebih efisien. Setelah melakukan riset awal, ia menemukan beberapa startup lain yang juga bergerak di bidang agritech. Untuk memaksimalkan peluang keberhasilan ide ini, analisis peluang usaha apa yang paling kritis untuk dilakukan selanjutnya?",
+                options: [
+                    "Menentukan anggaran pemasaran untuk peluncuran aplikasi.",
+                    "Fokus pada pengembangan fitur sebanyak mungkin tanpa melihat pesaing.",
+                    "Menganalisis keunggulan dan kelemahan solusi pesaing, mengidentifikasi celah pasar, dan memvalidasi kebutuhan petani secara mendalam.",
+                    "Mulai mencari investor tanpa memiliki business plan yang matang.",
+                    "Mengabaikan persaingan dan hanya fokus pada biaya pengembangan terendah."
+                ],
+                answer: "Menganalisis keunggulan dan kelemahan solusi pesaing, mengidentifikasi celah pasar, dan memvalidasi kebutuhan petani secara mendalam.",
+                solution: "Ini adalah masalah 'Peluang Usaha' (Analisis Peluang Usaha & Pendekatan Kompetitor). Keberadaan pesaing menuntut analisis yang lebih dalam. Pendekatan HOTS adalah memahami lanskap kompetitif secara kritis. 'Menganalisis keunggulan dan kelemahan pesaing' memungkinkan identifikasi 'celah pasar' untuk diferensiasi produk. 'Memvalidasi kebutuhan petani secara mendalam' memastikan bahwa aplikasi yang dikembangkan benar-benar solusi yang diinginkan, bukan hanya ide yang bagus di atas kertas. Ini semua adalah bagian dari 'mengurangi risiko kegagalan' dan 'mengetahui potensi pasar' secara realistis."
+            },
+            {
+                id: 8,
+                text: "Sebuah tim startup sedang menyusun proposal usaha untuk produk teknologi inovatif mereka. Investor potensial menyatakan tertarik namun merasa bahwa bagian 'Rencana Operasional' masih terlalu umum dan kurang meyakinkan. Bagaimana tim harus merespons untuk meningkatkan kualitas proposal mereka agar lebih menarik bagi investor?",
+                options: [
+                    "Menambahkan lebih banyak grafik dan gambar di bagian 'Ringkasan Eksekutif'.",
+                    "Fokus pada proyeksi keuntungan yang lebih besar untuk menarik investor.",
+                    "Merinci alur proses produksi secara detail, mengidentifikasi kebutuhan SDM dan teknologi spesifik, serta menyertakan rencana mitigasi risiko operasional.",
+                    "Membuat bagian 'Visi dan Misi' yang lebih inspiratif dan ambisius.",
+                    "Mengurangi panjang proposal agar lebih ringkas dan mudah dibaca."
+                ],
+                answer: "Merinci alur proses produksi secara detail, mengidentifikasi kebutuhan SDM dan teknologi spesifik, serta menyertakan rencana mitigasi risiko operasional.",
+                solution: "Ini adalah masalah 'Proposal Usaha' (Bagian-Bagian Proposal Usaha & Manfaat Proposal Usaha). Investor mencari detail operasional untuk menilai kelayakan dan risiko. Pendekatan HOTS adalah memberikan detail yang konkret dan menunjukkan pemahaman mendalam tentang bagaimana usaha akan dijalankan. 'Merinci alur proses produksi' menunjukkan efisiensi. 'Mengidentifikasi kebutuhan SDM dan teknologi spesifik' menunjukkan kesiapan. 'Rencana mitigasi risiko operasional' menunjukkan kemampuan mengelola tantangan, yang semuanya meningkatkan 'kepercayaan' investor terhadap 'kemampuan pelaksanaan usaha'."
+            },
+            {
+                id: 9,
+                text: "Seorang pemilik UMKM mencatat seluruh transaksi keuangan usahanya secara manual dalam buku. Usaha ini berkembang pesat, dan ia mulai kesulitan memantau arus kas, menghitung laba rugi, serta menyiapkan laporan pajak. Sistem pelaporan keuangan apa yang paling relevan dan efisien untuk diimplementasikan agar usaha dapat berkembang lebih terukur?",
+                options: [
+                    "Tetap menggunakan pencatatan manual karena sudah terbiasa.",
+                    "Hanya fokus pada total penjualan harian tanpa mencatat beban.",
+                    "Mengadopsi software akuntansi sederhana untuk otomatisasi pencatatan dan pembuatan laporan laba rugi serta neraca.",
+                    "Menyewa akuntan eksternal untuk membuat laporan hanya setahun sekali.",
+                    "Mengabaikan pelaporan keuangan dan hanya fokus pada inovasi produk."
+                ],
+                answer: "Mengadopsi software akuntansi sederhana untuk otomatisasi pencatatan dan pembuatan laporan laba rugi serta neraca.",
+                solution: "Ini adalah masalah 'Pelaporan Keuangan' (Komponen Utama & Prinsip Pelaporan Keuangan). Pertumbuhan usaha menuntut sistem keuangan yang lebih canggih. Pendekatan HOTS adalah mengadopsi solusi teknologi yang 'efisien' dan 'relevan' untuk skalanya. Software akuntansi mengotomatisasi pencatatan, memastikan 'transparansi dan akurasi', dan secara rutin menghasilkan laporan penting (laba rugi, neraca) yang dapat digunakan untuk 'mengambil keputusan' dan 'mengukur kinerja usaha' secara periodik. Ini jauh lebih efisien daripada manual atau hanya setahun sekali."
+            },
+            {
+                id: 10,
+                text: "Sebuah perusahaan teknologi mengembangkan algoritma baru untuk optimasi logistik yang sangat efisien. Mereka ingin melindungi penemuan ini agar tidak ditiru pesaing. Jenis Hak Kekayaan Intelektual (HaKI) apa yang paling tepat untuk didaftarkan dan strategi perlindungan tambahan apa yang dapat dilakukan?",
+                options: [
+                    "Hak Cipta untuk algoritma tersebut dan merahasiakan kode sumbernya.",
+                    "Paten untuk algoritma tersebut dan menjaga kerahasiaan implementasinya sebagai rahasia dagang.",
+                    "Merek untuk nama algoritma dan mempublikasikan detailnya secara luas.",
+                    "Desain Industri untuk tampilan antarmuka algoritma dan tidak melakukan pemeliharaan paten.",
+                    "Tidak perlu mendaftarkan HaKI karena algoritma sangat kompleks sehingga sulit ditiru."
+                ],
+                answer: "Paten untuk algoritma tersebut dan menjaga kerahasiaan implementasinya sebagai rahasia dagang.",
+                solution: "Ini adalah masalah 'HaKI' (Klasifikasi HaKI & Pemeliharaan Paten). Algoritma inovatif yang memiliki 'tingkat inventif' dan 'dapat diterapkan secara industri' paling cocok dilindungi dengan Paten. Paten memberikan hak eksklusif untuk invensi. Selain itu, menjaga kerahasiaan detail implementasi atau kode sumber sebagai 'rahasia dagang' memberikan lapisan perlindungan tambahan yang penting, terutama karena paten memerlukan pengungkapan detail tertentu. Hak Cipta melindungi ekspresi kode, bukan ide atau fungsi di baliknya. Merek melindungi nama, bukan inti invensi."
+            },
+            {
+                id: 11,
+                text: "Seorang pengembang game indie menciptakan sebuah karakter unik dengan cerita latar yang mendalam. Ia ingin memastikan bahwa karakter dan elemen cerita ini tidak dapat digunakan oleh pihak lain tanpa izinnya. Jenis perlindungan HaKI yang paling cocok untuk aspek-aspek tersebut adalah...",
+                options: [
+                    "Paten untuk mekanisme gameplay baru.",
+                    "Merek untuk nama karakter game.",
+                    "Hak Cipta untuk desain visual karakter dan narasi ceritanya.",
+                    "Rahasia Dagang untuk strategi pemasaran game.",
+                    "Desain Industri untuk antarmuka pengguna game."
+                ],
+                answer: "Hak Cipta untuk desain visual karakter dan narasi ceritanya.",
+                solution: "Hak Cipta melindungi ekspresi kreatif, termasuk desain visual karakter (gambar, model 3D) dan narasi cerita (skenario, dialog, lore). Paten melindungi fungsi atau mekanisme inovatif, Merek melindungi nama, dan Rahasia Dagang melindungi informasi bisnis rahasia. Desain Industri untuk tampilan estetis produk industri. Jadi, Hak Cipta adalah yang paling tepat untuk melindungi aspek kreatif dan artistik karakter dan cerita."
+            },
+            {
+                id: 12,
+                text: "Sebuah perusahaan kosmetik meluncurkan produk serum wajah dengan kemasan botol kaca transparan yang dilengkapi pipet. Botol kaca ini memiliki desain yang ramping dan modern, namun beberapa konsumen mengeluh botol mudah pecah saat tidak sengaja terjatuh. Aspek desain produk yang perlu dievaluasi lebih lanjut adalah...",
+                options: [
+                    "Fungsi estetika (tampilan visual produk).",
+                    "Fungsi ergonomis (kemudahan penggunaan pipet).",
+                    "Fungsi keamanan (ketahanan kemasan terhadap benturan).",
+                    "Fungsi informasi (label produk).",
+                    "Fungsi ekonomi (biaya produksi botol kaca)."
+                ],
+                answer: "Fungsi keamanan (ketahanan kemasan terhadap benturan).",
+                solution: "Keluhan tentang botol yang mudah pecah secara langsung berkaitan dengan fungsi keamanan kemasan, yaitu kemampuannya melindungi produk dari kerusakan dan melindungi pengguna dari bahaya. Meskipun desainnya estetis, jika keamanan terganggu, maka produk tidak memenuhi standar penting."
+            },
+            {
+                id: 13,
+                text: "Seorang desainer grafis menciptakan sebuah logo perusahaan yang sangat unik dan mudah diingat. Ia ingin melindungi logo tersebut agar tidak ditiru atau digunakan oleh pesaing. Jenis HaKI yang paling relevan untuk pendaftaran logo ini adalah...",
+                options: [
+                    "Hak Cipta",
+                    "Paten",
+                    "Merek",
+                    "Desain Industri",
+                    "Rahasia Dagang"
+                ],
+                answer: "Merek",
+                solution: "Merek adalah jenis HaKI yang secara spesifik melindungi simbol, logo, nama, atau kombinasi dari hal-hal tersebut yang digunakan untuk mengidentifikasi dan membedakan barang atau jasa suatu entitas dari yang lain di pasar. Ini mencegah kebingungan konsumen dan melindungi reputasi bisnis."
+            },
+            {
+                id: 14,
+                text: "Sebuah perusahaan manufaktur berencana memperkenalkan mesin baru yang lebih efisien dalam proses produksinya. Sebelum investasi besar, mereka membangun prototipe mesin tersebut. Manfaat utama dari pembuatan prototipe ini dalam konteks 'Perencanaan Produksi' adalah...",
+                options: [
+                    "Untuk menarik perhatian calon konsumen mesin.",
+                    "Untuk menilai kelayakan teknis dan mengidentifikasi potensi masalah operasional.",
+                    "Untuk memperkirakan harga jual mesin di pasar.",
+                    "Untuk mengajukan hak paten atas desain mesin.",
+                    "Untuk mengurangi biaya promosi mesin."
+                ],
+                answer: "Untuk menilai kelayakan teknis dan mengidentifikasi potensi masalah operasional.",
+                solution: "Dalam perencanaan produksi, prototipe mesin baru berfungsi sebagai alat untuk menguji fungsionalitas, performa, dan efisiensi mesin secara nyata. Ini memungkinkan identifikasi dini masalah teknis atau operasional yang mungkin timbul, sehingga dapat diperbaiki sebelum produksi massal, meminimalkan risiko dan biaya di kemudian hari."
+            },
+            {
+                id: 15,
+                text: "Sebuah pabrik roti menghadapi masalah biaya produksi yang tinggi karena pemborosan bahan baku yang sering terjadi. Setelah analisis, diketahui bahwa proses pencampuran dan pengulenan belum terstandarisasi dengan baik. Langkah pengendalian mutu yang paling efektif untuk mengurangi pemborosan bahan baku adalah...",
+                options: [
+                    "Hanya mengganti pemasok bahan baku.",
+                    "Meningkatkan kecepatan produksi untuk mengurangi waktu pemborosan.",
+                    "Menerapkan SOP (Standard Operating Procedure) yang jelas untuk setiap tahap, melatih ulang pekerja, dan melakukan audit bahan baku rutin.",
+                    "Menurunkan harga jual roti agar cepat laku meskipun ada pemborosan.",
+                    "Mengabaikan pemborosan dan fokus pada inovasi rasa roti."
+                ],
+                answer: "Menerapkan SOP (Standard Operating Procedure) yang jelas untuk setiap tahap, melatih ulang pekerja, dan melakukan audit bahan baku rutin.",
+                solution: "Pemborosan bahan baku seringkali disebabkan oleh kurangnya standarisasi dan keahlian. Pendekatan HOTS adalah holistik: SOP memastikan 'kepatuhan pada standar' di setiap tahap, pelatihan pekerja meningkatkan 'konsistensi' dalam operasional, dan audit bahan baku memastikan kualitas awal. Ini semua adalah bagian dari 'pengawasan proses produksi' dan 'pencegahan' untuk menekan biaya produksi akibat pemborosan."
+            },
+            {
+                id: 16,
+                text: "Seorang petani ingin menjual hasil panen sayuran organik langsung ke konsumen di perkotaan. Ia menyadari sayurannya sangat segar namun mudah layu jika distribusi memakan waktu lama. Strategi distribusi apa yang paling inovatif dan efektif untuk menjaga kualitas produk hingga ke tangan konsumen?",
+                options: [
+                    "Menjual hanya di pasar tradisional terdekat.",
+                    "Menggunakan jasa ekspedisi reguler untuk pengiriman jarak jauh.",
+                    "Membuat sistem pre-order online dengan pengiriman 'last-mile' menggunakan armada berpendingin khusus rute kota-kota tertentu.",
+                    "Menambah lapisan pengemasan plastik pada setiap sayuran.",
+                    "Menurunkan harga jual untuk sayuran yang mulai layu."
+                ],
+                answer: "Membuat sistem pre-order online dengan pengiriman 'last-mile' menggunakan armada berpendingin khusus rute kota-kota tertentu.",
+                solution: "Ini adalah masalah 'Distribusi Produk' dengan tantangan khusus (masa simpan pendek). Pendekatan HOTS melibatkan inovasi dalam model bisnis dan logistik. Sistem pre-order online memungkinkan petani mengelola permintaan dan panen sesuai kebutuhan, mengurangi stok berlebih. Pengiriman 'last-mile' dengan armada berpendingin secara khusus mengatasi masalah kualitas sayuran segar yang mudah layu selama perjalanan, memastikan produk sampai ke konsumen dalam kondisi optimal. Ini adalah kombinasi distribusi langsung dan selektif yang dioptimalkan dengan teknologi."
+            },
+            {
+                id: 17,
+                text: "Sebuah ide aplikasi edukasi interaktif untuk anak-anak telah dikembangkan. Analisis awal menunjukkan potensi pasar yang besar. Namun, tim pengembangan khawatir tentang monetisasi jangka panjang. Bagian proposal usaha apa yang harus dirinci secara mendalam untuk meyakinkan investor tentang keberlanjutan finansial proyek ini?",
+                options: [
+                    "Halaman judul yang menarik.",
+                    "Deskripsi produk yang mendetail.",
+                    "Analisis pasar yang luas.",
+                    "Aspek keuangan yang meliputi proyeksi pendapatan, model monetisasi, dan analisis BEP (Break Even Point).",
+                    "Profil tim pengembang yang inovatif."
+                ],
+                answer: "Aspek keuangan yang meliputi proyeksi pendapatan, model monetisasi, dan analisis BEP (Break Even Point).",
+                solution: "Kekhawatiran investor terhadap monetisasi jangka panjang langsung menunjuk pada aspek keuangan. Pendekatan HOTS adalah menyajikan data finansial yang kuat dan realistis. Proyeksi pendapatan yang jelas, model monetisasi yang terperinci (misalnya subscription, in-app purchases, iklan), dan analisis BEP menunjukkan pemahaman tim terhadap kelangsungan finansial aplikasi dan bagaimana mereka akan menghasilkan keuntungan. Ini adalah elemen krusial untuk 'meyakinkan investor'."
+            },
+            {
+                id: 18,
+                text: "Seorang pemilik kafe ingin membuka cabang baru. Ia memiliki pengalaman sukses dengan kafe pertamanya. Untuk meminimalkan risiko kegagalan cabang baru, analisis peluang usaha apa yang paling krusial untuk dilakukan, meskipun ia sudah memiliki pengalaman?",
+                options: [
+                    "Hanya mengandalkan intuisi berdasarkan kesuksesan kafe pertama.",
+                    "Mencari lokasi cabang baru yang paling murah tanpa riset demografi.",
+                    "Melakukan riset demografi lokasi, analisis kompetitor lokal, dan validasi preferensi menu untuk target pasar baru.",
+                    "Menyewa konsultan pemasaran mahal untuk membuat iklan global.",
+                    "Meminjam modal sebanyak mungkin tanpa perencanaan detail."
+                ],
+                answer: "Melakukan riset demografi lokasi, analisis kompetitor lokal, dan validasi preferensi menu untuk target pasar baru.",
+                solution: "Pengalaman sukses di satu lokasi tidak menjamin kesuksesan di lokasi lain karena pasar bisa berbeda. Pendekatan HOTS adalah analisis mendalam dan adaptasi. 'Riset demografi' memahami siapa target konsumen di lokasi baru. 'Analisis kompetitor lokal' mengidentifikasi siapa pesaing dan apa keunggulan/kelemahannya. 'Validasi preferensi menu' memastikan produk yang ditawarkan sesuai selera lokal. Ini semua adalah bagian dari 'mengurangi risiko kegagalan' dan 'mengetahui potensi pasar' yang spesifik untuk cabang baru."
+            },
+            {
+                id: 19,
+                text: "Sebuah perusahaan startup yang bergerak di bidang kecerdasan buatan (AI) mengembangkan sistem prediksi cuaca yang jauh lebih akurat. Mereka ingin melindungi inovasi algoritma inti ini. Pertimbangan utama dalam memilih jenis HaKI yang tepat dan strategi perlindungan harus berfokus pada...",
+                options: [
+                    "Melindungi nama merek sistem AI dengan Hak Cipta.",
+                    "Mengajukan Paten untuk metode dan algoritma prediktif, sekaligus menjaga kerahasiaan implementasi kode.",
+                    "Mendaftarkan Desain Industri untuk tampilan antarmuka pengguna AI.",
+                    "Hanya mengandalkan kerahasiaan internal tanpa pendaftaran resmi.",
+                    "Mendaftarkan Hak Cipta untuk setiap laporan cuaca yang dihasilkan oleh AI."
+                ],
+                answer: "Mengajukan Paten untuk metode dan algoritma prediktif, sekaligus menjaga kerahasiaan implementasi kode.",
+                solution: "Ini adalah kasus inovasi teknologi tinggi. Paten adalah pilihan terbaik untuk melindungi algoritma dan metode prediktif yang merupakan inti dari inovasi AI karena memenuhi kriteria 'baru', 'inventif', dan 'dapat diterapkan secara industri'. Namun, karena Paten memerlukan pengungkapan publik, menjaga kerahasiaan detail implementasi atau kode sumber sebagai 'Rahasia Dagang' menjadi strategi pelengkap yang vital. Hak Cipta melindungi ekspresi, bukan fungsionalitas algoritma itu sendiri."
+            },
+            {
+                id: 20,
+                text: "Manajer produksi sebuah perusahaan garmen memutuskan untuk mengimplementasikan sistem 'just-in-time' (JIT) dalam rantai pasokannya. Ini berarti bahan baku hanya akan dipesan dan tiba tepat sebelum dibutuhkan dalam produksi. Apa potensi risiko terbesar dari strategi ini dan bagaimana 'pengendalian mutu' dapat membantu mitigasinya?",
+                options: [
+                    "Risiko kelebihan stok bahan baku; diatasi dengan mengurangi frekuensi inspeksi kualitas.",
+                    "Risiko keterlambatan produksi akibat pasokan bahan baku yang macet; diatasi dengan membangun hubungan kuat dengan pemasok dan sistem pemantauan kualitas bahan baku yang ketat.",
+                    "Risiko penurunan kualitas produk akhir; diatasi dengan hanya memeriksa produk di akhir lini.",
+                    "Risiko peningkatan biaya transportasi; diatasi dengan memilih pemasok termurah tanpa standar kualitas.",
+                    "Risiko kurangnya inovasi produk; diatasi dengan hanya fokus pada desain."
+                ],
+                answer: "Risiko keterlambatan produksi akibat pasokan bahan baku yang macet; diatasi dengan membangun hubungan kuat dengan pemasok dan sistem pemantauan kualitas bahan baku yang ketat.",
+                solution: "Sistem JIT sangat mengandalkan ketepatan waktu pasokan. Risiko terbesar adalah gangguan dalam rantai pasok yang dapat menghentikan seluruh produksi. 'Pengendalian mutu' berperan vital dengan memastikan 'pemilihan bahan baku' yang ketat dari pemasok terpercaya dan 'pengawasan kualitas' yang berkelanjutan. Membangun hubungan kuat dengan pemasok (manajemen rantai pasok) dan memantau kualitas mereka secara ketat adalah mitigasi kunci. Ini memastikan bahan baku berkualitas tiba tepat waktu, menjaga 'konsistensi' produksi JIT dan menghindari masalah kualitas yang akan memperburuk keterlambatan."
+            },
+            {
+                id: 21,
+                text: "Sebuah UMKM kuliner ingin mengembangkan produk makanan beku inovatif yang dapat bertahan lama tanpa pengawet kimia. Proses pengembangan produk memerlukan pengujian resep, pembekuan, dan pengemasan berulang kali. Metode 'prototipe cepat' (rapid prototyping) apa yang paling sesuai untuk tahapan awal pengembangan ini dan mengapa?",
+                options: [
+                    "Membuat prototipe akhir langsung dalam jumlah besar untuk pengujian pasar.",
+                    "Hanya melakukan simulasi komputer untuk semua proses tanpa produk fisik.",
+                    "Menggunakan bahan sederhana untuk membuat sampel kecil resep, menguji proses pembekuan di skala dapur, dan mencoba berbagai jenis kemasan vakum.",
+                    "Mengabaikan prototipe dan langsung menjual produk dengan label 'inovatif'.",
+                    "Fokus pada riset tren makanan beku dari kompetitor tanpa membuat produk fisik."
+                ],
+                answer: "Menggunakan bahan sederhana untuk membuat sampel kecil resep, menguji proses pembekuan di skala dapur, dan mencoba berbagai jenis kemasan vakum.",
+                solution: "Ini adalah masalah 'Pengembangan Prototipe Produk'. Prototipe cepat dalam konteks makanan beku berarti melakukan iterasi yang cepat dan murah. Menggunakan bahan sederhana dan skala dapur memungkinkan pengujian resep dan proses pembekuan dasar ('uji fungsi') tanpa investasi besar. Mencoba berbagai jenis kemasan vakum adalah bagian dari 'pemilihan bahan dan metode pembuatan' serta 'pengujian keamanan' kemasan untuk produk beku. Pendekatan ini meminimalkan biaya dan waktu di tahap awal, sesuai dengan prinsip prototipe cepat untuk 'mengetahui kekurangan atau masalah desain' lebih awal."
+            },
+            {
+                id: 22,
+                text: "Sebuah perusahaan furniture kustom mengalami kesulitan dalam memenuhi tenggat waktu pesanan karena setiap produk memiliki spesifikasi unik. Sistem perencanaan produksi mereka saat ini terlalu kaku. Apa inovasi dalam 'perencanaan produksi' yang dapat diimplementasikan untuk meningkatkan efisiensi dan fleksibilitas tanpa mengorbankan kualitas produk kustom?",
+                options: [
+                    "Beralih sepenuhnya ke produksi massal untuk mengurangi variasi.",
+                    "Hanya menambah jumlah mesin dan tenaga kerja tanpa mengubah sistem.",
+                    "Mengadopsi sistem 'produksi modular' di mana bagian-bagian standar dibuat terpisah dan dirakit sesuai pesanan, serta menerapkan penjadwalan dinamis.",
+                    "Menolak pesanan yang terlalu kompleks untuk menghindari keterlambatan.",
+                    "Mengurangi waktu pengerjaan setiap produk secara paksa tanpa analisis."
+                ],
+                answer: "Mengadopsi sistem 'produksi modular' di mana bagian-bagian standar dibuat terpisah dan dirakit sesuai pesanan, serta menerapkan penjadwalan dinamis.",
+                solution: "Produk kustom menuntut fleksibilitas tinggi. Inovasi dalam perencanaan produksi di sini melibatkan perubahan fundamental pada 'jenis proses produksi'. Sistem 'produksi modular' memungkinkan efisiensi dengan standarisasi komponen tertentu sambil tetap mempertahankan kustomisasi akhir, mirip dengan konsep produksi terputus-putus yang dioptimalkan. 'Penjadwalan dinamis' (bagian dari scheduling) memungkinkan perusahaan menyesuaikan alur kerja secara real-time, meningkatkan 'fleksibilitas' dan 'efisiensi waktu' untuk memenuhi tenggat waktu yang ketat, tanpa mengorbankan kualitas produk kustom."
+            },
+            {
+                id: 23,
+                text: "Seorang wirausahawan ingin meluncurkan aplikasi pencatatan keuangan pribadi dengan fitur AI yang inovatif. Setelah merancang bisnis model, ia perlu menyusun 'proposal usaha' untuk mencari pendanaan. Bagian mana dari proposal yang harus ia tekankan untuk menunjukkan 'keunikan produk' dan 'nilai tambah' yang jelas dibandingkan aplikasi sejenis?",
+                options: [
+                    "Halaman judul dan daftar isi yang rapi.",
+                    "Ringkasan eksekutif dan analisis pasar yang detail tentang ukuran pasar.",
+                    "Deskripsi produk atau jasa yang menyoroti fitur AI unik, manfaat langsung bagi pengguna, dan perbandingan kompetitif.",
+                    "Profil tim pengembang dan struktur organisasi.",
+                    "Proyeksi keuangan yang sangat optimis."
+                ],
+                answer: "Deskripsi produk atau jasa yang menyoroti fitur AI unik, manfaat langsung bagi pengguna, dan perbandingan kompetitif.",
+                solution: "Untuk menyoroti 'keunikan produk' dan 'nilai tambah', fokus harus pada bagian 'Deskripsi Produk atau Jasa'. Ini adalah kesempatan untuk menjelaskan secara rinci apa yang membuat aplikasi berbeda (fitur AI unik), bagaimana fitur tersebut memecahkan masalah pengguna (manfaat langsung), dan mengapa lebih baik dari solusi yang sudah ada (perbandingan kompetitif). Ini secara langsung mendukung 'tujuan proposal usaha' untuk 'meyakinkan investor' dengan diferensiasi produk."
+            },
+            {
+                id: 24,
+                text: "Sebuah perusahaan e-commerce mengalami masalah data pelanggan yang tidak terorganisir dan sulit diakses untuk analisis pemasaran. Ini menghambat upaya personalisasi penawaran. Sistem 'pelaporan keuangan' apa yang dapat diadaptasi untuk mengatasi masalah ini, meskipun data ini bukan data finansial murni?",
+                options: [
+                    "Fokus pada pembuatan laporan laba rugi bulanan lebih cepat.",
+                    "Mengimplementasikan sistem database manajemen pelanggan (CRM) dan mengintegrasikannya dengan analitik untuk menghasilkan 'laporan kinerja pemasaran'.",
+                    "Hanya mengandalkan intuisi manajer pemasaran.",
+                    "Menyewa akuntan eksternal untuk menganalisis data penjualan historis.",
+                    "Mengurangi anggaran untuk pengumpulan data pelanggan."
+                ],
+                answer: "Mengimplementasikan sistem database manajemen pelanggan (CRM) dan mengintegrasikannya dengan analitik untuk menghasilkan 'laporan kinerja pemasaran'.",
+                solution: "Meskipun 'pelaporan keuangan' umumnya terkait finansial, prinsip 'transparan dan akurat' serta 'relevan' dapat diterapkan pada data non-finansial. Masalah data pelanggan yang tidak terorganisir menghambat 'analisis pasar'. Mengimplementasikan CRM dan analitik adalah inovasi dalam pengelolaan data yang dapat menghasilkan 'laporan kinerja pemasaran' yang terstruktur. Ini memungkinkan perusahaan 'mengambil keputusan' pemasaran yang lebih tepat dan 'mengukur kinerja' kampanye personalisasi, yang pada akhirnya berdampak pada 'keuntungan ekonomi'."
+            },
+            {
+                id: 25,
+                text: "Sebuah merek sepatu lokal yang telah sukses ingin mendaftarkan desain sol sepatu inovatif mereka yang memberikan kenyamanan ekstra. Desain sol ini memiliki pola dan bentuk yang khas. Jenis HaKI apa yang paling sesuai untuk melindungi aspek visual dan fungsional unik dari sol sepatu ini?",
+                options: [
+                    "Hak Cipta untuk sketsa desain sol.",
+                    "Paten untuk fungsi kenyamanan ekstra dari sol dan Desain Industri untuk pola serta bentuk sol.",
+                    "Merek untuk nama sepatu yang menggunakan sol tersebut.",
+                    "Rahasia Dagang untuk formula bahan sol.",
+                    "Tidak perlu HaKI karena desain sol adalah bagian dari produk secara keseluruhan."
+                ],
+                answer: "Paten untuk fungsi kenyamanan ekstra dari sol dan Desain Industri untuk pola serta bentuk sol.",
+                solution: "Untuk produk inovatif dengan aspek fungsional dan visual unik, seringkali diperlukan kombinasi HaKI. Paten melindungi 'fungsi kenyamanan ekstra' jika memenuhi kriteria baru, inventif, dan terapan industri. Desain Industri melindungi 'pola dan bentuk yang khas' dari sol sebagai 'tampilan produk' yang estetis. Ini adalah pendekatan komprehensif untuk melindungi berbagai lapisan inovasi, sesuai dengan 'tujuan HaKI' untuk 'melindungi karya atau penemuan' secara menyeluruh."
+            },
+            {
+                id: 26,
+                text: "Sebuah tim riset universitas mengembangkan varietas padi baru yang lebih tahan hama. Mereka telah melakukan pengujian lapangan dan hasilnya sangat menjanjikan. Untuk melindungi hasil invensi ini, jenis HaKI apa yang paling relevan dan mengapa penting untuk segera mendaftarkannya?",
+                options: [
+                    "Merek untuk nama varietas padi, untuk tujuan branding saja.",
+                    "Hak Cipta untuk laporan penelitian mereka, karena ini adalah karya tulis.",
+                    "Paten untuk varietas padi baru, untuk mencegah pihak lain menanam atau menjualnya tanpa izin.",
+                    "Rahasia Dagang untuk metode penanaman, untuk menjaga kerahasiaan.",
+                    "Desain Industri untuk bentuk fisik bulir padi, yang kurang relevan untuk invensi biologis."
+                ],
+                answer: "Paten untuk varietas padi baru, untuk mencegah pihak lain menanam atau menjualnya tanpa izin.",
+                solution: "Invensi berupa varietas tanaman baru yang memiliki 'tingkat inventif' dan 'dapat diterapkan secara industri' paling cocok dilindungi dengan Paten (atau Varietas Tanaman Baru, yang merupakan bentuk khusus paten). Mendaftarkan Paten segera penting untuk mendapatkan hak eksklusif dan mencegah pihak lain mengeksploitasi varietas baru tersebut, yang merupakan inti dari 'melindungi karya atau penemuan'."
+            },
+            {
+                id: 27,
+                text: "Sebuah perusahaan startup merancang sebuah botol minum pintar yang dapat melacak hidrasi pengguna. Botol ini memiliki sensor canggih dan aplikasi seluler yang terintegrasi. Dalam 'Pengembangan Desain Produk', bagaimana tim dapat memastikan bahwa produk ini 'mudah digunakan' (fungsionalitas) oleh berbagai segmen pengguna, mulai dari anak-anak hingga dewasa?",
+                options: [
+                    "Hanya fokus pada desain estetika agar menarik.",
+                    "Menggunakan bahan termurah untuk mengurangi biaya.",
+                    "Melakukan user testing ekstensif dengan berbagai demografi, mengumpulkan umpan balik tentang kesulitan penggunaan, dan melakukan iterasi desain antarmuka serta bentuk botol.",
+                    "Menambah fitur yang sangat kompleks untuk membedakan produk.",
+                    "Mengabaikan user testing dan langsung meluncurkan produk."
+                ],
+                answer: "Melakukan user testing ekstensif dengan berbagai demografi, mengumpulkan umpan balik tentang kesulitan penggunaan, dan melakukan iterasi desain antarmuka serta bentuk botol.",
+                solution: "Memastikan fungsionalitas untuk berbagai segmen pengguna adalah tantangan desain produk. Pendekatan HOTS melibatkan pengujian pengguna yang mendalam. 'User testing ekstensif dengan berbagai demografi' memberikan wawasan langsung tentang bagaimana berbagai pengguna berinteraksi dengan produk. 'Mengumpulkan umpan balik tentang kesulitan penggunaan' dan 'melakukan iterasi desain' adalah proses kunci dalam 'tahapan pengembangan prototipe' untuk menyempurnakan 'fungsionalitas' dan 'ergonomis' produk, sehingga menjadi 'mudah digunakan' oleh target pasar yang luas."
+            },
+            {
+                id: 28,
+                text: "Sebuah perusahaan percetakan mengalami fluktuasi permintaan yang signifikan: terkadang pesanan membludak, terkadang sangat sepi. Model 'perencanaan produksi' apa yang paling efektif untuk mengelola variabilitas ini, meminimalkan biaya overhead saat sepi, dan memaksimalkan kapasitas saat ramai?",
+                options: [
+                    "Hanya menggunakan kapasitas penuh setiap saat, mengabaikan periode sepi.",
+                    "Mengadopsi strategi 'produksi level' yang menjaga output konstan, meskipun ada kelebihan stok.",
+                    "Mengimplementasikan 'perencanaan agregat' yang menyeimbangkan kapasitas internal dan outsourcing, dengan sistem penjadwalan fleksibel dan kontrak pekerja paruh waktu.",
+                    "Menolak pesanan saat kapasitas penuh dan memberhentikan pekerja saat sepi.",
+                    "Berinvestasi besar-besaran pada mesin baru tanpa strategi manajemen permintaan."
+                ],
+                answer: "Mengimplementasikan 'perencanaan agregat' yang menyeimbangkan kapasitas internal dan outsourcing, dengan sistem penjadwalan fleksibel dan kontrak pekerja paruh waktu.",
+                solution: "Fluktuasi permintaan adalah tantangan klasik dalam 'perencanaan produksi'. Pendekatan HOTS melibatkan 'perencanaan agregat' yang strategis. Ini adalah keputusan tingkat manajemen menengah yang menyeimbangkan antara kapasitas internal (misalnya, staf inti) dan fleksibilitas eksternal (outsourcing, pekerja paruh waktu) untuk menyesuaikan diri dengan permintaan. 'Penjadwalan fleksibel' (bagian dari scheduling) memungkinkan adaptasi cepat. Strategi ini bertujuan untuk 'meminimalkan pemborosan' saat sepi dan memaksimalkan output saat ramai, menjaga 'efisiensi dan efektivitas' produksi secara keseluruhan."
+            },
+            {
+                id: 29,
+                text: "Sebuah perusahaan makanan cepat saji ingin memastikan 'konsistensi' kualitas rasa dan penyajian di semua cabangnya di seluruh kota. Mereka telah menetapkan resep standar, tetapi implementasinya di lapangan masih bervariasi. Apa 'langkah pengendalian mutu' yang paling komprehensif untuk mencapai konsistensi di semua cabang?",
+                options: [
+                    "Hanya mengandalkan pengawasan dari manajer pusat.",
+                    "Melakukan audit mendadak pada bahan baku di setiap cabang dan memberikan bonus kepada cabang dengan penjualan tertinggi.",
+                    "Menerapkan sistem SOP yang detail untuk setiap proses, program pelatihan karyawan berkala, dan sistem audit kualitas internal/eksternal cabang.",
+                    "Membuat sistem rating pelanggan untuk setiap cabang tanpa intervensi operasional.",
+                    "Mengurangi jenis menu agar lebih mudah distandarisasi."
+                ],
+                answer: "Menerapkan sistem SOP yang detail untuk setiap proses, program pelatihan karyawan berkala, dan sistem audit kualitas internal/eksternal cabang.",
+                solution: "Mencapai konsistensi di banyak lokasi adalah tantangan 'pengendalian mutu' yang kompleks. Pendekatan HOTS adalah sistematis dan multi-dimensi. 'SOP yang detail' memastikan 'kepatuhan pada standar' di setiap cabang. 'Program pelatihan karyawan berkala' meningkatkan keahlian dan konsistensi dalam implementasi. 'Sistem audit kualitas internal/eksternal' secara rutin memverifikasi kepatuhan dan mengidentifikasi area yang perlu perbaikan, mendorong 'perbaikan berkelanjutan'. Ini semua adalah bagian dari 'pengawasan proses produksi' yang holistik untuk mencapai 'konsistensi' kualitas di seluruh jaringan cabang."
+            },
+            {
+                id: 30,
+                text: "Sebuah startup mengembangkan perangkat IoT (Internet of Things) untuk rumah pintar. Mereka ingin masuk ke pasar premium. Dalam 'strategi pemasaran', bagaimana mereka dapat 'menciptakan citra atau persepsi produk' yang mewah dan eksklusif di benak konsumen?",
+                options: [
+                    "Menurunkan harga produk untuk menarik volume penjualan.",
+                    "Menggunakan promosi diskon besar-besaran saat peluncuran.",
+                    "Fokus pada desain kemasan minimalis elegan, iklan di majalah gaya hidup, dan kolaborasi dengan arsitek/desainer interior ternama.",
+                    "Meningkatkan fitur teknis sebanyak mungkin tanpa memperhatikan desain.",
+                    "Menargetkan semua segmen pasar tanpa diferensiasi."
+                ],
+                answer: "Fokus pada desain kemasan minimalis elegan, iklan di majalah gaya hidup, dan kolaborasi dengan arsitek/desainer interior ternama.",
+                solution: "Menciptakan citra premium adalah inti dari 'positioning' dalam strategi pemasaran. Pendekatan HOTS adalah koheren dan konsisten di seluruh elemen bauran pemasaran. 'Desain kemasan minimalis elegan' (produk) dan 'iklan di majalah gaya hidup' (promosi) menargetkan audiens yang tepat dengan pesan yang sesuai. 'Kolaborasi dengan arsitek/desainer interior' (saluran distribusi/promosi) memperkuat persepsi produk sebagai bagian integral dari gaya hidup mewah. Ini semua bekerja bersama untuk membangun 'citra positif' dan 'kepercayaan konsumen' pada segmen premium."
+            },
+            {
+                id: 31,
+                text: "Sebuah UMKM kerajinan tangan menjual produknya melalui platform e-commerce dan Instagram. Namun, mereka kesulitan dalam mengelola stok, pengemasan, dan pengiriman yang sering terlambat, terutama saat pesanan membludak. 'Perencanaan produksi' dan 'distribusi' apa yang paling tepat untuk diinovasikan agar dapat mengatasi masalah operasional ini?",
+                options: [
+                    "Hanya menambah jumlah karyawan tanpa mengubah sistem.",
+                    "Mengadopsi sistem 'manajemen pesanan terpusat' dan mengintegrasikan inventaris dengan platform penjualan, serta bermitra dengan jasa logistik pihak ketiga yang andal.",
+                    "Menolak pesanan di luar jam kerja untuk menghindari keterlambatan.",
+                    "Fokus pada pembuatan konten visual yang lebih menarik di Instagram.",
+                    "Menurunkan harga produk untuk mengurangi tekanan pada volume penjualan."
+                ],
+                answer: "Mengadopsi sistem 'manajemen pesanan terpusat' dan mengintegrasikan inventaris dengan platform penjualan, serta bermitra dengan jasa logistik pihak ketiga yang andal.",
+                solution: "Masalah ini melibatkan inefisiensi dalam 'proses produksi' (pengelolaan stok, pengemasan) dan 'distribusi' (pengiriman terlambat). Pendekatan HOTS adalah solusi terintegrasi dan berskala. 'Sistem manajemen pesanan terpusat' dan 'integrasi inventaris' mengoptimalkan perencanaan produksi (scheduling dan routing) dengan memberikan visibilitas stok real-time, mengurangi kesalahan dan pemborosan. 'Bermitra dengan jasa logistik pihak ketiga yang andal' mengatasi masalah 'biaya distribusi' dan 'efisiensi waktu' dalam pengiriman, memastikan produk sampai ke konsumen secara tepat waktu dan berkualitas."
+            },
+            {
+                id: 32,
+                text: "Sebuah perusahaan jasa konsultasi keuangan ingin memperluas jangkauan pasarnya dengan menargetkan UMKM. Mereka menemukan bahwa banyak UMKM kurang memahami laporan keuangan dasar. 'Peluang usaha' apa yang paling strategis untuk ditawarkan kepada UMKM ini?",
+                options: [
+                    "Menawarkan layanan audit keuangan tahunan yang mahal.",
+                    "Menyediakan pelatihan singkat dan workshop gratis tentang 'literasi keuangan dasar dan pembacaan laporan laba rugi sederhana' bagi UMKM.",
+                    "Memaksa UMKM untuk menggunakan software akuntansi yang kompleks.",
+                    "Hanya menawarkan konsultasi untuk UMKM yang sudah besar dan memiliki laporan keuangan lengkap.",
+                    "Mengabaikan segmen UMKM dan fokus pada perusahaan besar."
+                ],
+                answer: "Menyediakan pelatihan singkat dan workshop gratis tentang 'literasi keuangan dasar dan pembacaan laporan laba rugi sederhana' bagi UMKM.",
+                solution: "Ini adalah masalah 'Peluang Usaha' (Analisis Peluang Usaha & Pendekatan Pasar). Kesenjangan pengetahuan di segmen UMKM adalah 'kebutuhan yang belum terpenuhi'. Pendekatan HOTS adalah menciptakan nilai melalui edukasi sebagai strategi pemasaran dan akuisisi pelanggan. 'Pelatihan singkat dan workshop gratis' mengatasi hambatan pengetahuan dasar, membangun kepercayaan, dan pada akhirnya dapat mengkonversi peserta menjadi klien berbayar untuk layanan konsultasi yang lebih mendalam. Ini adalah cara inovatif untuk 'memberikan solusi bagi kebutuhan masyarakat' dan 'menjangkau lebih banyak konsumen'."
+            },
+            {
+                id: 33,
+                text: "Seorang wirausahawan memiliki ide untuk membuat platform online yang menghubungkan musisi independen dengan studio rekaman. Untuk meyakinkan calon investor bahwa ide ini layak dan memiliki potensi pasar yang besar, 'proposal usaha' apa yang harus dipersiapkan dengan sangat matang?",
+                options: [
+                    "Hanya fokus pada profil wirausahawan yang inspiratif.",
+                    "Menyertakan proyeksi pendapatan yang fantastis tanpa dasar yang jelas.",
+                    "Bagian 'analisis pasar' yang mengidentifikasi ukuran pasar musisi independen, pain points saat ini, dan nilai proposisi unik platform.",
+                    "Deskripsi teknis platform yang sangat detail.",
+                    "Daftar panjang fitur yang akan dikembangkan tanpa prioritas."
+                ],
+                answer: "Bagian 'analisis pasar' yang mengidentifikasi ukuran pasar musisi independen, pain points saat ini, dan nilai proposisi unik platform.",
+                solution: "Untuk ide platform baru, investor sangat tertarik pada potensi pasar dan bagaimana masalah akan dipecahkan. Bagian 'Analisis Pasar' yang kuat menunjukkan pemahaman mendalam tentang audiens target (musisi independen), tantangan yang mereka hadapi ('pain points'), dan bagaimana platform akan memberikan solusi yang superior ('nilai proposisi unik'). Ini adalah kunci untuk 'menilai kelayakan usaha' dan 'meyakinkan investor' tentang potensi keberhasilan platform."
+            },
+            {
+                id: 34,
+                text: "Sebuah perusahaan rintisan di bidang teknologi ingin menyusun 'laporan keuangan' triwulanan. Untuk memastikan laporan tersebut 'transparan, akurat, dan relevan' bagi investor yang ingin menilai pertumbuhan, prinsip pelaporan keuangan apa yang harus dipegang teguh oleh tim keuangan?",
+                options: [
+                    "Hanya menyajikan data yang menunjukkan keuntungan.",
+                    "Menggunakan metode pencatatan yang berbeda setiap triwulan.",
+                    "Memastikan semua transaksi dicatat sesuai standar akuntansi, aset dinilai wajar, dan laporan disajikan tepat waktu dengan catatan yang jelas.",
+                    "Membuat laporan yang sangat singkat agar mudah dibaca.",
+                    "Mengabaikan catatan atas laporan keuangan."
+                ],
+                answer: "Memastikan semua transaksi dicatat sesuai standar akuntansi, aset dinilai wajar, dan laporan disajikan tepat waktu dengan catatan yang jelas.",
+                solution: "Transparansi, akurasi, dan relevansi adalah pilar pelaporan keuangan yang 'dapat dipercaya'. Pendekatan HOTS adalah kepatuhan penuh terhadap prinsip akuntansi. 'Pencatatan sesuai standar akuntansi' memastikan akurasi. 'Aset dinilai wajar' mencerminkan kondisi sebenarnya. 'Disajikan tepat waktu dengan catatan yang jelas' meningkatkan relevansi dan transparansi, memungkinkan investor untuk 'mengukur kinerja usaha' dan 'mengambil keputusan' yang informasional."
+            },
+            {
+                id: 35,
+                text: "Sebuah perusahaan bioteknologi mengembangkan strain bakteri baru yang dapat membersihkan tumpahan minyak di laut dengan sangat efektif. Mereka telah melakukan pengujian laboratorium dan lapangan. Jenis HaKI apa yang paling cocok untuk melindungi invensi strain bakteri ini dan apa konsekuensi jika tidak segera dilindungi?",
+                options: [
+                    "Hak Cipta untuk data penelitian bakteri, tanpa melindungi bakteri itu sendiri.",
+                    "Merek untuk nama strain bakteri, hanya untuk branding.",
+                    "Paten untuk strain bakteri baru dan metode aplikasinya; konsekuensinya adalah pesaing dapat meniru invensi tanpa izin.",
+                    "Rahasia Dagang untuk formula nutrisi bakteri, namun publikasinya tetap terbuka.",
+                    "Desain Industri untuk bentuk bakteri di mikroskop, yang tidak relevan."
+                ],
+                answer: "Paten untuk strain bakteri baru dan metode aplikasinya; konsekuensinya adalah pesaing dapat meniru invensi tanpa izin.",
+                solution: "Invensi biologis seperti strain bakteri baru yang memiliki 'tingkat inventif' dan 'dapat diterapkan secara industri' paling tepat dilindungi dengan Paten. Paten memberikan hak eksklusif. Konsekuensi tidak melindunginya adalah pesaing dapat meniru invensi tersebut, yang akan merugikan investasi riset dan potensi keuntungan perusahaan, sejalan dengan 'tujuan HaKI' untuk 'melindungi karya atau penemuan'."
+            },
+            {
+                id: 36,
+                text: "Dalam konteks HaKI, mengapa 'pemeliharaan paten' menjadi aspek yang sangat penting, terutama untuk inovasi teknologi yang membutuhkan investasi riset dan pengembangan jangka panjang?",
+                options: [
+                    "Agar penemuan dapat didaftarkan sebagai Hak Cipta juga.",
+                    "Untuk memastikan paten tersebut dapat dijual ke pihak lain dengan harga tinggi.",
+                    "Untuk menjaga keberlakuan hak eksklusif paten, mencegah pesaing memanfaatkan inovasi tanpa izin, dan melindungi investasi R&D.",
+                    "Agar detail paten dapat dipublikasikan secara luas ke masyarakat.",
+                    "Untuk mempercepat proses pengembangan produk lebih lanjut."
+                ],
+                answer: "Untuk menjaga keberlakuan hak eksklusif paten, mencegah pesaing memanfaatkan inovasi tanpa izin, dan melindungi investasi R&D.",
+                solution: "Pemeliharaan paten (melalui pembayaran berkala) adalah syarat untuk mempertahankan hak eksklusif yang diberikan oleh paten. Tanpa pemeliharaan, paten akan berakhir dan inovasi menjadi milik publik, memungkinkan pesaing meniru invensi tanpa konsekuensi hukum. Ini langsung melindungi 'investasi R&D' yang besar dan menjaga 'manfaat ekonomi' dari inovasi tersebut."
+            },
+            {
+                id: 37,
+                text: "Sebuah perusahaan minuman herbal ingin melindungi resep rahasia minuman mereka yang memberikan efek kesehatan unik. Resep ini adalah kombinasi bahan-bahan alami dengan takaran spesifik yang telah terbukti efektif. Jenis HaKI apa yang paling sesuai untuk resep ini dan mengapa?",
+                options: [
+                    "Paten untuk resep tersebut, namun harus diungkapkan publik.",
+                    "Hak Cipta untuk kemasan produk minuman.",
+                    "Merek untuk nama minuman herbal.",
+                    "Rahasia Dagang untuk resep rahasia, karena tidak memerlukan pengungkapan publik dan dapat berlaku selamanya.",
+                    "Desain Industri untuk bentuk botol minumannya."
+                ],
+                answer: "Rahasia Dagang untuk resep rahasia, karena tidak memerlukan pengungkapan publik dan dapat berlaku selamanya.",
+                solution: "Resep rahasia adalah informasi bisnis yang memberikan keunggulan kompetitif. Rahasia Dagang adalah bentuk HaKI yang tepat karena tidak memerlukan pengungkapan publik dan dapat dilindungi selama informasi tersebut tetap rahasia dan memiliki nilai komersial. Berbeda dengan paten yang harus diungkapkan, Rahasia Dagang cocok untuk invensi yang sulit direkayasa balik atau lebih berharga jika disimpan sebagai rahasia, melindungi 'manfaat ekonomi' dari formulasi unik tersebut."
+            },
+            {
+                id: 38,
+                text: "Sebuah perusahaan startup merancang robot pembersih rumah tangga yang inovatif. Robot ini memiliki bentuk fisik yang estetik dan ergonomis, serta mekanisme gerakan yang sangat efisien. Dalam 'Pengembangan Desain Produk', bagaimana tim dapat mencapai keseimbangan antara estetika, fungsionalitas, dan ergonomi produk untuk pasar yang kompetitif?",
+                options: [
+                    "Fokus hanya pada estetika untuk menarik perhatian awal.",
+                    "Meningkatkan fitur teknis sebanyak mungkin, mengabaikan bentuk fisik.",
+                    "Melakukan pengujian usability yang menyeluruh, melibatkan desainer dan insinyur sejak awal, dan berulang kali menguji prototipe untuk optimalisasi ketiga aspek.",
+                    "Menyalin desain robot pembersih yang sudah ada di pasaran.",
+                    "Mengurangi biaya desain untuk mempercepat peluncuran produk."
+                ],
+                answer: "Melakukan pengujian usability yang menyeluruh, melibatkan desainer dan insinyur sejak awal, dan berulang kali menguji prototipe untuk optimalisasi ketiga aspek.",
+                solution: "Mencapai keseimbangan antara estetika, fungsionalitas, dan ergonomi adalah inti dari desain produk yang sukses, terutama di pasar kompetitif. Pendekatan HOTS adalah pendekatan interdisipliner dan iteratif. 'Pengujian usability yang menyeluruh' memastikan produk nyaman dan mudah digunakan. 'Melibatkan desainer dan insinyur sejak awal' memadukan aspek bentuk dan fungsi. 'Berulang kali menguji prototipe' memungkinkan penyempurnaan terus-menerus hingga keseimbangan optimal tercapai, sesuai dengan 'tujuan pengembangan desain produk'."
+            },
+            {
+                id: 39,
+                text: "Manajer 'Pemasaran Produk' sebuah brand minuman kesehatan menemukan bahwa segmen pasar 'generasi muda' sangat peduli terhadap dampak lingkungan. Namun, produk mereka saat ini dikemas dalam botol plastik sekali pakai. Strategi pemasaran yang paling efektif untuk menargetkan segmen ini adalah...",
+                options: [
+                    "Meningkatkan iklan di TV dengan slogan yang energik.",
+                    "Menurunkan harga produk secara drastis untuk menarik perhatian.",
+                    "Mengembangkan kampanye Digital Marketing yang menyoroti inisiatif keberlanjutan perusahaan, meluncurkan kemasan baru yang dapat didaur ulang, dan berkolaborasi dengan komunitas lingkungan.",
+                    "Hanya fokus pada distribusi di supermarket biasa.",
+                    "Menambah variasi rasa produk tanpa mengubah kemasan atau pesan."
+                ],
+                answer: "Mengembangkan kampanye Digital Marketing yang menyoroti inisiatif keberlanjutan perusahaan, meluncurkan kemasan baru yang dapat didaur ulang, dan berkolaborasi dengan komunitas lingkungan.",
+                solution: "Untuk menargetkan segmen yang peduli lingkungan, 'strategi pemasaran' harus selaras dengan nilai-nilai segmen tersebut dan didukung oleh 'inovasi produk' (kemasan) yang nyata. Pendekatan HOTS adalah terintegrasi dan responsif. 'Kampanye Digital Marketing' yang menyoroti keberlanjutan dan 'kemasan yang dapat didaur ulang' secara langsung mengatasi kekhawatiran lingkungan. 'Kolaborasi dengan komunitas lingkungan' membangun kredibilitas dan koneksi emosional. Ini menciptakan 'citra positif' dan 'diferensiasi merek' yang kuat di segmen pasar yang spesifik, menggerakkan 'penjualan dan keuntungan'."
+            },
+            {
+                id: 40,
+                text: "Sebuah UMKM keripik singkong mengalami pertumbuhan penjualan yang signifikan, namun pemiliknya merasa kewalahan dalam mengelola pesanan, stok, dan pengiriman yang semakin kompleks. Ia khawatir akan terjadinya 'overproduksi' atau 'kekurangan stok'. Inovasi dalam 'perencanaan produksi' dan 'pelaporan keuangan' apa yang dapat ia terapkan untuk mengelola pertumbuhan ini secara berkelanjutan?",
+                options: [
+                    "Hanya memperbanyak variasi rasa keripik.",
+                    "Mengandalkan pencatatan manual dan intuisi untuk keputusan stok.",
+                    "Mengimplementasikan sistem 'Enterprise Resource Planning (ERP) sederhana' untuk mengintegrasikan manajemen pesanan, inventaris, dan keuangan, serta membuat 'laporan arus kas' dan 'laba rugi' rutin.",
+                    "Menurunkan harga produk untuk mengurangi tekanan permintaan.",
+                    "Menyewa lebih banyak pekerja tanpa mengubah sistem manajemen."
+                ],
+                answer: "Mengimplementasikan sistem 'Enterprise Resource Planning (ERP) sederhana' untuk mengintegrasikan manajemen pesanan, inventaris, dan keuangan, serta membuat 'laporan arus kas' dan 'laba rugi' rutin.",
+                solution: "Pertumbuhan yang cepat tanpa sistem yang solid dapat menyebabkan kekacauan. Pendekatan HOTS adalah mengadopsi solusi terintegrasi. Sistem ERP sederhana mengintegrasikan 'perencanaan produksi' (manajemen stok, pesanan) dan 'pelaporan keuangan' (arus kas, laba rugi), memberikan data real-time untuk pengambilan keputusan yang tepat. Ini membantu 'meminimalkan pemborosan' (overproduksi/kekurangan stok), 'mengukur kinerja usaha' secara periodik, dan memastikan 'efisiensi dan efektivitas' operasional, sehingga pertumbuhan dapat dikelola secara 'berkelanjutan'."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        const userAnswers = new Array(questions.length).fill(null);
+        let timeLeft = 60 * 60; // 60 minutes in seconds
+        let timerInterval;
+        let isReviewMode = false; // New flag for review mode
+
+        // Get DOM elements
+        const questionArea = document.getElementById('question-area');
+        const questionListContainer = document.getElementById('question-list');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+        const finishExamButton = document.getElementById('finish-exam-button');
+        const countdownTimerDisplay = document.getElementById('countdown-timer');
+        const currentTimeDisplay = document.querySelector('#current-time strong');
+        const scoreModal = document.getElementById('scoreModal');
+        const finalScoreDisplay = document.getElementById('finalScore');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const closeModalButton = document.getElementById('closeModal');
+        const examNavigationDiv = document.getElementById('exam-navigation');
+        const examFinishDiv = document.getElementById('exam-finish');
+
+
+        // Function to render MathJax equations
+        function renderMathJax() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Function to load and display a question
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const question = questions[index];
+            let optionsHtml = '';
+
+            question.options.forEach((option, i) => {
+                const optionId = `q${question.id}-option${i}`;
+                const isChecked = userAnswers[index] === option;
+                const isCorrect = question.answer === option;
+                
+                let labelClass = '';
+                if (isReviewMode) {
+                    if (isCorrect) {
+                        labelClass = 'correct-answer-label';
+                    } else if (isChecked && !isCorrect) {
+                        labelClass = 'wrong-answer-label';
+                    } else if (isChecked && isCorrect) {
+                        labelClass = 'correct-answer-label'; // User answered correctly
+                    }
+                }
+
+                optionsHtml += `
+                    <label for="${optionId}" class="${labelClass}">
+                        <input type="radio" id="${optionId}" name="question${question.id}" value="${option}" ${isChecked ? 'checked' : ''} ${isReviewMode ? 'disabled' : ''}>
+                        ${option}
+                    </label>
+                `;
+            });
+
+            let solutionSection = '';
+            let reviewInfoSection = '';
+            let optionsAreaClass = 'options';
+            if (isReviewMode) {
+                optionsAreaClass += ' review';
+                reviewInfoSection = `
+                    <div class="review-mode-info">
+                        Anda dalam mode review. Jawaban yang benar ditandai hijau, jawaban Anda (jika salah) ditandai merah.
+                    </div>
+                `;
+                solutionSection = `
+                    <button class="review-solution-button" onclick="toggleSolution(${question.id})">Tampilkan Solusi</button>
+                    <div id="solution-${question.id}" class="solution-text">
+                        <p><strong>Solusi:</strong></p>
+                        <p>${question.solution}</p>
+                    </div>
+                `;
+            }
+
+            questionArea.innerHTML = `
+                ${reviewInfoSection}
+                <h2>Soal No. ${question.id}</h2>
+                <div class="question-text">${question.text}</div>
+                <div class="${optionsAreaClass}">
+                    ${optionsHtml}
+                </div>
+                ${solutionSection}
+            `;
+            
+            // Add event listeners to radio buttons only in exam mode
+            if (!isReviewMode) {
+                const radioButtons = questionArea.querySelectorAll('input[type="radio"]');
+                radioButtons.forEach(radio => {
+                    radio.addEventListener('change', (event) => {
+                        saveAnswer(index, event.target.value);
+                    });
+                });
+            }
+            
+            updateNavigationButtons();
+            updateQuestionListColors();
+            renderMathJax(); // Render any new math elements
+        }
+
+        // Function to toggle solution visibility
+        function toggleSolution(questionId) {
+            const solutionDiv = document.getElementById(`solution-${questionId}`);
+            const button = document.querySelector(`#question-area .review-solution-button`); 
+            if (solutionDiv.style.display === 'none' || solutionDiv.style.display === '') {
+                solutionDiv.style.display = 'block';
+                button.textContent = 'Sembunyikan Solusi';
+            } else {
+                solutionDiv.style.display = 'none';
+                button.textContent = 'Tampilkan Solusi';
+            }
+            renderMathJax(); // Re-render MathJax in case solution content was hidden/displayed
+        }
+
+        // Function to save user's answer
+        function saveAnswer(questionIndex, value) {
+            userAnswers[questionIndex] = value;
+            updateQuestionListColors();
+        }
+
+        // Function to update navigation buttons (Prev/Next) state
+        function updateNavigationButtons() {
+            prevButton.disabled = currentQuestionIndex === 0;
+            nextButton.disabled = currentQuestionIndex === questions.length - 1;
+        }
+
+        // Function to update question list buttons (color coding)
+        function updateQuestionListColors() {
+            questionListContainer.innerHTML = '';
+            questions.forEach((q, index) => {
+                const button = document.createElement('button');
+                button.textContent = q.id;
+                button.onclick = () => loadQuestion(index);
+                
+                // Remove existing active/answered classes to re-apply correctly
+                button.classList.remove('active', 'answered');
+
+                if (index === currentQuestionIndex) {
+                    button.classList.add('active');
+                }
+                if (userAnswers[index] !== null) {
+                    button.classList.add('answered');
+                }
+                questionListContainer.appendChild(button);
+            });
+        }
+
+        // Function to start the countdown timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const hours = Math.floor(timeLeft / 3600);
+                const minutes = Math.floor((timeLeft % 3600) / 60);
+                const seconds = timeLeft % 60;
+
+                countdownTimerDisplay.textContent = 
+                    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Waktu ujian habis!');
+                    finishExam();
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        // Function to update current time display
+        function updateCurrentTime() {
+            const now = new Date();
+            currentTimeDisplay.textContent = now.toLocaleString('id-ID', {
+                weekday: 'long', year: 'numeric', month: 'long', 
+                day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+        }
+
+        // Function to calculate the final score
+        function calculateScore() {
+            let correctAnswers = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index] === q.answer) {
+                    correctAnswers++;
+                }
+            });
+            return (correctAnswers / questions.length) * 100;
+        }
+
+        // Function to finalize the exam and show the score modal
+        function finishExam() {
+            clearInterval(timerInterval);
+            const score = calculateScore();
+            finalScoreDisplay.textContent = `${score.toFixed(2)}%`;
+            if (score >= 80) {
+                feedbackMessage.textContent = "Selamat! Anda mendapatkan skor yang sangat baik.";
+                finalScoreDisplay.style.color = "#28a745";
+            } else if (score >= 60) {
+                feedbackMessage.textContent = "Cukup baik, terus tingkatkan kemampuan Anda.";
+                finalScoreDisplay.style.color = "#ffc107";
+            } else {
+                feedbackMessage.textContent = "Perlu lebih banyak belajar dan berlatih.";
+                finalScoreDisplay.style.color = "#dc3545";
+            }
+            scoreModal.style.display = 'flex';
+        }
+
+        // Function to switch to review mode after the exam
+        function enterReviewMode() {
+            isReviewMode = true;
+            // Hide exam-specific elements
+            document.querySelector('.timer-box').style.display = 'none';
+            examFinishDiv.style.display = 'none';
+            examNavigationDiv.style.display = 'flex'; // Ensure navigation buttons are visible for review
+            
+            // The review info section is now dynamically added/removed within loadQuestion based on isReviewMode
+
+            loadQuestion(0); // Load the first question in review mode
+        }
+
+        // Event Listeners
+        prevButton.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentQuestionIndex < questions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        });
+
+        finishExamButton.addEventListener('click', () => {
+            if (confirm('Apakah Anda yakin ingin mengakhiri ujian? Waktu akan berhenti dan jawaban akan dinilai.')) {
+                finishExam();
+            }
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            scoreModal.style.display = 'none';
+            enterReviewMode();
+        });
+
+        // Initialize the exam when the window loads
+        window.onload = () => {
+            loadQuestion(currentQuestionIndex);
+            startTimer();
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000); // Update current time every second
+        };
+    </script>
+</body>
+</html>
